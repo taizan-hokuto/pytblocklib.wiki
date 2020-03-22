@@ -11,8 +11,8 @@ pytblockerはYouTubeのチャットにおけるブロック機能を簡易に提
 Watcherオブジェクトは、チャットの取得、およびブロック設定・ブロック解除機能を提供します。
 
 ### コンストラクタ
-video_id : 動画ID
-seektime : アーカイブ動画の取得開始時間
++ video_id : 動画ID
++ seektime : アーカイブ動画の取得開始時間（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）
 
 
 ### start()
