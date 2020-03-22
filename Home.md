@@ -1,0 +1,115 @@
+pytblockerはYouTubeのチャットにおけるブロック機能を簡易に提供するライブラリです。
+
++ YouTube APIやSelenium、Beautiful Soupを使用していません。
++ 配信者／モデレータ権限での配信中ライブに対するブロックだけではなく、<br>一般ユーザーのブロックにも対応しています。
+
+# API
+## Watcher
+チャットの取得、およびブロック・ブロック解除機能を提供します。
+
+### コンストラクタ
+video_id : 動画ID
+seektime : アーカイブ動画の取得開始時間
+
+
+### start()
+チャットの取得を開始します。
+
+
+### loop() : bool
+チャットストリームが生きている場合、True<br>ストリームが終了した場合False。
+
+### get_chats() : list
+チャットのリストをbufferから取り出します。
+
+
+### block(author_id: str) : str
+指定されたauthor_id のリスナーをブロックします。<br>
+戻り値：ブロック成否の文字列<br>
+
+
+### unblock(author_id: str) : str
+指定されたauthor_idのリスナーのブロックを解除します。<br>
+接続セッションが継続していない場合、ブロック解除に失敗することがあります。<br>
+戻り値：ブロック解除成否の文字列
+
+
+### stop()
+チャットの取得を停止し、アプリケーションを終了します。
+
+## チャットデータの形式
+
+<table>
+  <tr>
+    <td>id</td>
+    <td>str</td>
+    <td>チャットの個別ID</td>
+  </tr>
+  <tr>
+    <td>message</td>
+    <td>str</td>
+    <td>チャットメッセージ。カスタム絵文字は ":(テキスト):"のように表示されます。</td>
+  </tr>
+  <tr>
+    <td>timestamp</td>
+    <td>int</td>
+    <td>チャット投稿時刻（unixタイムスタンプ、ミリ秒）</td>
+  </tr>
+  <tr>
+    <td>datetime</td>
+    <td>str</td>
+    <td>チャット投稿日時 （例："2019-10-10 12:34:56"）</td>
+  </tr>
+  <tr>
+    <td>author_id</td>
+    <td>object</td>
+    <td>チャット投稿者のチャンネルID</td>
+  </tr>
+  <tr>
+    <td>author_name</td>
+    <td>object</td>
+    <td>チャット投稿者の名前</td>
+  </tr>
+</table>
+
+# コード例
+```python
+from pytblocker import Watcher
+import time
+
+w = Watcher("video_id")
+
+NG_WORDS = ['NG_WORD1','NG_WORD2']
+blocklist = []
+
+w.start()
+
+#Start checking loop
+while w.loop():
+    #Get chat data from buffer
+    chats = w.get_chats()
+
+    if len(chats)==0:
+        continue
+
+    for chat in chats:
+        for ng_word in NG_WORDS:
+            if ng_word in chat.message:
+                print("Found :message-`{}` by {} ".format(chat.message, chat.author_name))
+                #Block user by specifying author channel id.
+                result = w.block(chat.author_id)
+                print(result)
+                blocklist.append(chat.author_id)
+
+    time.sleep(3)
+
+#Example: Unblock all blocked users
+for author_id in blocklist:
+    result = w.unblock(author_id)
+    print(result)
+
+w.stop()
+```
+
+
+
