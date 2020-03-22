@@ -59,6 +59,11 @@ Watcherオブジェクトは、チャットの取得、およびブロック設�
 [get_chats](#get_chats())によって得られたチャットリストの各要素は、下記のようなメンバーを持っています。
 <table>
   <tr>
+    <td>名前</td>
+    <td>型</td>
+    <td>内容</td>
+  </tr>
+  <tr>
     <td>id</td>
     <td>str</td>
     <td>チャットの個別ID</td>
