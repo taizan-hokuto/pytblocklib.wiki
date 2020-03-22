@@ -74,6 +74,10 @@ seektime : アーカイブ動画の取得開始時間
 
 # コード例
 ```python
+'''
+video_idに指定された動画のチャットを読み取り、
+NGWORDSリスト内の語が含まれるチャット投稿を行ったリスナーをブロックする。
+'''
 from pytblocker import Watcher
 import time
 
