@@ -1,4 +1,4 @@
-pytblockerはYouTubeのチャットにおけるブロック機能を提供するライブラリです。<br>
+pytblocklibはYouTubeのチャットにおけるブロック機能を提供するライブラリです。<br>
 （ブロック対象判定機能はpytblockerには実装されておらず、各開発者の実装に委ねられます。）
 
 + YouTube APIやSelenium、Beautiful Soupを使用していません。
@@ -11,11 +11,11 @@ pytblockerはYouTubeのチャットにおけるブロック機能を提供する
 
 
 ## 前提
-pytblockerは、ブロックの実行にChromeブラウザのcookieを使用しているため、<br>
+pytblocklibは、ブロックの実行にChromeブラウザのcookieを使用しているため、<br>
 あらかじめChromeブラウザでYouTubeにログインしておく必要があります。<br>
 （一度任意のYouTubeアカウントでYouTubeにログインし、cookieが作成されていれば、<br>
 ブラウザを立ち上げっぱなしにする必要はありません）<br>
-pytblockerは、ログインしたユーザーの権限でブロックを行います。
+pytblocklibは、ログインしたユーザーの権限でブロックを行います。
 
 
 ## Watcher
@@ -39,14 +39,14 @@ Watcherオブジェクトは、チャットの取得、およびブロック設�
 
 ### block(author_id)
 指定されたauthor_id のリスナーをブロックします。<br>
-戻り値：ブロック成否の文字列<br>
+戻り値：True:ブロック成功、False:ブロック失敗<br>
 
 
 ### unblock(author_id)
 指定されたauthor_idのリスナーのブロックを解除します。<br>
 同一セッション内でブロックしたリスナーのみ解除可能です。<br>
 セッションが途切れた場合、ブロック解除に失敗することがあります。<br>
-戻り値：ブロック解除成否の文字列<br>
+戻り値：True:ブロック解除成功、False:ブロック解除失敗<br>
 
 手動解除の方法は、[こちら](ブロックしたユーザーの手動解除)を参照してください。
 
@@ -124,16 +124,15 @@ while w.loop():
             if ng_word in chat.message:
                 print("Found :message-`{}` by {} ".format(chat.message, chat.author_name))
                 #Block user by specifying author channel id.
-                result = w.block(chat.author_id)
-                print(result)
-                blocklist.append(chat.author_id)
+                if w.block(chat.author_id)
+                    blocklist.append(chat.author_id)
 
     time.sleep(3)
 
 #Example: Unblock all blocked users
 for author_id in blocklist:
-    result = w.unblock(author_id)
-    print(result)
+    w.unblock(author_id)
+    
 
 w.stop()
 ```
