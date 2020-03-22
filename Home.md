@@ -1,4 +1,4 @@
-pytblockerはYouTubeのチャットにおけるブロック機能を提供するライブラリです。
+pytblockerはYouTubeのチャットにおけるブロック機能を提供するライブラリです。<br>
 （ブロック対象判定機能はpytblockerには実装されておらず、各開発者の実装に委ねられます。）
 
 + YouTube APIやSelenium、Beautiful Soupを使用していません。
