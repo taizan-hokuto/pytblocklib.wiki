@@ -6,14 +6,15 @@ pytblocklibはYouTubeのチャットにおけるブロック機能を提供す�
 
 
 ## 対応環境
-Chrome または Firefox<br>
++ python 3.7.4以上<br>
++ Chrome または FirefoxでYouTubeにチャットを投稿できる状態であること。<br>
 環境によっては、チャットの取得はできてもブロックできない等の不具合があります。<br>
 Chromeの場合はconfig.iniのbrowserを「1」に、Firefoxの場合は「2」に書き換えてください。
 
 ## 注意
 あらかじめChromeかFirefoxブラウザから、**チャットが投稿できるアカウントで**YouTubeにログインしておく必要があります。<br>
 （一度任意のYouTubeアカウントでログインし、cookieが作成されていれば、<br>
-ブラウザを立ち上げっぱなしにする必要はありません）<br>
+以後はブラウザを立ち上げっぱなしにする必要はありません）<br>
 pytblocklibは、ログインしたユーザーの権限でブロックを行います。
 
 
