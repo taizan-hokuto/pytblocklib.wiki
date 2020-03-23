@@ -5,15 +5,14 @@ pytblocklibはYouTubeのチャットにおけるブロック機能を提供す�
 + 配信者／モデレータ権限での配信中ライブに対するブロックだけではなく、<br>一般ユーザーが視聴中に行う個別ブロックにも対応しています。
 
 
-## 注意
+## 対応環境
+Chrome または Firefox<br>
 環境によっては、チャットの取得はできてもブロックできない等の不具合があります。<br>
-ブラウザは現状Chromeのみ対応。（Windows Chrome v80で動作確認）
 
 
-## 前提
-pytblocklibは、ブロックの実行にChromeブラウザのcookieを使用しているため、<br>
-あらかじめChromeブラウザでYouTubeにログインしておく必要があります。<br>
-（一度任意のYouTubeアカウントでYouTubeにログインし、cookieが作成されていれば、<br>
+## 注意
+あらかじめChromeかFirefoxブラウザから、**チャットが投稿できるアカウントで**YouTubeにログインしておく必要があります。<br>
+（一度任意のYouTubeアカウントでログインし、cookieが作成されていれば、<br>
 ブラウザを立ち上げっぱなしにする必要はありません）<br>
 pytblocklibは、ログインしたユーザーの権限でブロックを行います。
 
@@ -47,7 +46,7 @@ Watcherオブジェクトは、チャットの取得、およびブロック設�
 指定されたauthor_idのリスナーのブロックを解除します。<br>
 実行中（配信中）の同一セッション内でブロックしたリスナーのみ解除可能です。<br>
 YouTubeアカウントの変更/ページリロード/pytblocklibの実行停止等によりセッションが途切れた場合、<br>
-unblock()関数でのブロック解除はできません。<br>
+unblock()関数でのブロック解除ができない場合があります。<br>
 戻り値：True:ブロック解除成功、False:ブロック解除失敗<br>
 
 手動解除の方法は、[こちら](ブロックしたユーザーの手動解除)を参照してください。
@@ -105,14 +104,18 @@ NGWORDSリスト内の語が含まれるチャット投稿を行ったリスナ�
 from pytblocker import Watcher
 import time
 
-w = Watcher("video_id")
+
+#Watcherインスタンスの生成
+#http://www.youtube.com/watch?v=xxxxxx のv以降の9文字のIDを指定。
+w = Watcher("xxxxxxxxx") 
 
 NG_WORDS = ['NG_WORD1','NG_WORD2']
 blocklist = []
 
+#チャット監視の開始
 w.start()
 
-#Start checking loop
+#ライブ終了までループ
 while w.loop():
     #Get chat data from buffer
     chats = w.get_chats()
@@ -127,15 +130,15 @@ while w.loop():
                 #ユーザーをブロックする。ブロックに成功した場合はTrue。
                 if w.block(chat.author_id)
                     blocklist.append(chat.author_id)
-
-
     time.sleep(3)
 
-#ブロックしたユーザーのブロックを解除する例
-#セッションが途切れた場合、ブロック解除は失敗します。
+#ライブ終了。
+#ブロックしたユーザーのブロックを解除する例。
+#ブロック解除は原則実行中にブロックしたユーザーのみ可能です。
+#セッションが途切れた場合、ブロック解除できない場合があります。
 for author_id in blocklist:
     w.unblock(author_id)
-   
+ 
 w.stop()
 ```
 
