@@ -123,17 +123,18 @@ while w.loop():
         for ng_word in NG_WORDS:
             if ng_word in chat.message:
                 print("Found :message-`{}` by {} ".format(chat.message, chat.author_name))
-                #Block user by specifying author channel id.
+                #ユーザーをブロックする。ブロックに成功した場合はTrue。
                 if w.block(chat.author_id)
                     blocklist.append(chat.author_id)
 
+
     time.sleep(3)
 
-#Example: Unblock all blocked users
+#ブロックしたユーザーのブロックを解除する例
+#セッションが途切れた場合、ブロック解除は失敗します。
 for author_id in blocklist:
     w.unblock(author_id)
-    
-
+   
 w.stop()
 ```
 
