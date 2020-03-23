@@ -3,7 +3,10 @@ pytblocklibはYouTubeのチャットにおけるブロック機能を提供す�
 
 + YouTube APIやSelenium、Beautiful Soupを使用していません。
 + 配信者／モデレータ権限での配信中ライブに対するブロックだけではなく、<br>一般ユーザーが視聴中に行う個別ブロックにも対応しています。
-
+## インストール
+```
+pip install --upgrade pytblocklib
+```
 
 ## 対応環境
 + python 3.7.4以上<br>
