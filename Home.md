@@ -19,7 +19,11 @@ Chromeの場合はconfig.iniのbrowserを「1」に、Firefoxの場合は「2」
 pytblocklibは、ログインしたユーザーの権限でブロックを行います。
 
 
-## Watcher
+## つかいかた
+コード中でWatcherオブジェクトをインポートします。
+```python
+from pytblocklib import Watcher
+```
 Watcherオブジェクトは、チャットの取得、およびブロック設定・ブロック解除機能を提供します。
 
 ### コンストラクタ
