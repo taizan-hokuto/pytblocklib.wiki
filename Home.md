@@ -29,8 +29,10 @@ Watcherオブジェクトは、チャットの取得、およびブロック設�
 ### コンストラクタ
 + video_id : 動画ID<br>
 指定された動画がアーカイブ動画の場合、アーカイブ済みのチャットデータを実時間で取得します。<br>
-+ seektime : アーカイブ動画の取得開始時間（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）
-
++ seektime : アーカイブ動画の取得開始時間（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）<be>
++ interruptable : True（既定値）→ Ctrl+C(⌘+C) を押したときにチャット取得を停止し、loop()をFalseにします。<br>
+内部的にはSIGINTを検知してLiveChatオブジェクトによるチャット取得を停止します。<br>
+GUIアプリ等で別スレッドからWatcherを呼び出して操作する際に不具合が出る場合は、interruptable=Falseを指定してください。
 
 ### start()
 チャットの取得を開始します。
