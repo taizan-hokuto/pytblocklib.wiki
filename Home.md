@@ -143,17 +143,15 @@ w = Watcher("xxxxxxxxx")
 NG_WORDS = ['NG_WORD1','NG_WORD2']
 blocklist = []
 
-#チャット監視の開始
+#チャット取得の開始
 w.start()
 
 #ライブ終了までループ
 while w.loop():
-    #Get chat data from buffer
+    #チャットデータのリストをバッファから取り出す。
     chats = w.get_chats()
 
-    if len(chats)==0:
-        continue
-
+    #チャットデータをスキャン
     for chat in chats:
         for ng_word in NG_WORDS:
             if ng_word in chat.message:
