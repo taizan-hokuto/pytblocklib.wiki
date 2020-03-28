@@ -31,19 +31,31 @@ from pytblocklib import Watcher
 ```
 Watcherオブジェクトは、チャットの取得、およびブロック設定・ブロック解除機能を提供します。
 
-### コンストラクタ
-+ video_id : 動画ID<br>
+### Watcherのコンストラクタ
+```python
+Watcher(video_id: str, seektime: int, interruptable: bool)
+```
+<details><summary> video_id : YouTubeの動画IDを指定します。</summary><div><br>
 指定された動画がライブ動画の場合、リアルタイムでチャットを取得します。<br>
 指定された動画がアーカイブ動画の場合、アーカイブ済みのチャットデータを実時間で取得します。<br>
-+ seektime（省略可） : アーカイブ動画の取得開始時間（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）<be>
-+ interruptable （省略可、既定値＝True）:Trueの場合、Ctrl+C(⌘+C) を押したときにチャット取得を停止し、loop()をFalseにします。<br>
+
+</div></details>
+
+<details><summary>その他のパラメータ</summary><div>
+
++ seektime（省略可） :<br>　アーカイブ動画の取得開始時間（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）<be>
+
++ interruptable （省略可、既定値＝True）:<br>Trueの場合、Ctrl+C(⌘+C) を押したときにチャット取得を停止し、loop()をFalseにします。<br>
 Falseの場合、何もしません。<br>
 内部的にはSIGINTを検知してチャット取得を停止します。<br>
 GUIアプリ等で別スレッドからWatcherを呼び出して操作する際に不具合が出る場合は、interruptable=Falseを指定してください。
+</div>
+</details>
+
+### Watcherのメンバ関数
 
 ### start()
 チャットの取得を開始します。
-
 
 ### loop() : bool
 チャットストリームが生きている場合、True<br>ストリームが終了した場合False。
@@ -59,10 +71,14 @@ GUIアプリ等で別スレッドからWatcherを呼び出して操作する際�
 
 ### unblock(author_id)
 指定されたauthor_idのリスナーのブロックを解除します。<br>
+<details><summary>詳細</summary>
+<div>
 実行中（配信中）の同一セッション内でブロックしたリスナーのみ解除可能です。<br>
 YouTubeアカウントの変更/ページリロード/pytblocklibの実行停止等によりセッションが途切れた場合、<br>
 unblock()関数でのブロック解除ができない場合があります。<br>
 戻り値：True:ブロック解除成功、False:ブロック解除失敗<br>
+</div>
+</details>
 
 手動解除の方法は、[こちら](ブロックしたユーザーの手動解除)を参照してください。
 
