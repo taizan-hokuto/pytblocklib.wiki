@@ -33,7 +33,7 @@ Watcherオブジェクトは、チャットの取得、およびブロック設�
 + seektime（省略可） : アーカイブ動画の取得開始時間（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）<be>
 + interruptable （省略可、既定値＝True）:Trueの場合、Ctrl+C(⌘+C) を押したときにチャット取得を停止し、loop()をFalseにします。<br>
 Falseの場合、何もしません。<br>
-内部的にはSIGINTを検知してLiveChatオブジェクトによるチャット取得を停止します。<br>
+内部的にはSIGINTを検知してチャット取得を停止します。<br>
 GUIアプリ等で別スレッドからWatcherを呼び出して操作する際に不具合が出る場合は、interruptable=Falseを指定してください。
 
 ### start()
