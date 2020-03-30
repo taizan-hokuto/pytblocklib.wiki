@@ -43,7 +43,7 @@ Watcher(video_id: str, seektime: int, interruptable: bool)
 
 <details><summary>その他のパラメータ</summary><div>
 
-+ seektime（省略可） :<br>　アーカイブ動画の取得開始時間（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）<be>
++ seektime（省略可） :<br>　アーカイブ動画の取得開始時間[秒]（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）<be>
 
 + interruptable （省略可、既定値＝True）:<br>Trueの場合、Ctrl+C(⌘+C) を押したときにチャット取得を停止し、loop()をFalseにします。<br>
 Falseの場合、何もしません。<br>
