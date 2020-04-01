@@ -137,7 +137,7 @@ import time
 
 
 #Watcherインスタンスの生成
-#http://www.youtube.com/watch?v=xxxxxx のv以降の9文字のIDを指定。
+#http://www.youtube.com/watch?v=xxxxxx のv以降の11文字のIDを指定。
 w = Watcher("xxxxxxxxx") 
 
 NG_WORDS = ['NG_WORD1','NG_WORD2']
