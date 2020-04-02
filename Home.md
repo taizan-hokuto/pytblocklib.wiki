@@ -48,7 +48,7 @@ Watcher(video_id: str, seektime: int, interruptable: bool)
 + interruptable （省略可、既定値＝True）:<br>Trueの場合、Ctrl+C(⌘+C) を押したときにチャット取得を停止し、loop()をFalseにします。<br>
 Falseの場合、何もしません。<br>
 内部的にはSIGINTを検知してチャット取得を停止します。<br>
-GUIアプリ等で別スレッドからWatcherを呼び出して操作する際に不具合が出る場合は、interruptable=Falseを指定してください。
+GUI等で別スレッドからWatcherを呼び出して操作する際に不具合が出る場合は、interruptable=Falseを設定してください。
 </div>
 </details>
 
@@ -62,7 +62,13 @@ GUIアプリ等で別スレッドからWatcherを呼び出して操作する際�
 
 ### get_chats()
 [チャットのリスト](#チャットデータの形式)をbufferから取り出します。
-
+<br>例
+```python
+    w = Watcher(video_id)
+    chats = w.get_chats()    #チャットリストの取得
+    for chat in chats:       #チャットリスト（chats）から各チャット（chat）を列挙
+        print(chat.message)  #chat のメンバにアクセス
+```
 
 ### block(author_id)
 指定されたauthor_id のリスナーをブロックします。<br>
