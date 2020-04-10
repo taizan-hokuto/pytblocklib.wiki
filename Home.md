@@ -177,7 +177,7 @@ unblock()関数でのブロック解除ができない場合があります。<b
   </tr>
   <tr>
     <td>message_ex</td>
-    <td>str</td>
+    <td>List[str]</td>
     <td>メッセージおよびカスタム絵文字のリスト。カスタム絵文字は画像URLとして表示されます。</td>
   </tr>
 </table>
