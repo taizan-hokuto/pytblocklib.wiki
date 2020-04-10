@@ -45,7 +45,7 @@ Watcher(video_id: str, seektime: int, interruptable: bool)
 
 + seektime（省略可） :<br>　アーカイブ動画の取得開始時間[秒]（指定されたvideo_idがライブ状態の場合、seektimeは無視されます）<be>
 
-+ interruptable （省略可、既定値＝True）:<br>Trueの場合、Ctrl+C(⌘+C) を押したときにチャット取得を停止し、loop()をFalseにします。<br>
++ interruptable （省略可、既定値＝True）:<br>Trueの場合、Ctrl+C を押したときにチャット取得を停止し、loop()をFalseにします。<br>
 Falseの場合、何もしません。<br>
 内部的にはSIGINTを検知してチャット取得を停止します。<br>
 GUI等で別スレッドからWatcherを呼び出して操作する際に不具合が出る場合は、interruptable=Falseを設定してください。
