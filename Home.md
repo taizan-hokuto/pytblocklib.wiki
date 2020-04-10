@@ -18,7 +18,7 @@ pip install --upgrade pytblocklib
 Chromeの場合はconfig.iniのbrowserを「1」に、Firefoxの場合は「2」に書き換えてください。
 
 ## 注意
-あらかじめChromeかFirefoxブラウザから、**チャットが投稿できるアカウントで**YouTubeにログインしている必要があります。<br>
+あらかじめChromeかFirefoxブラウザから、**チャットが投稿できるアカウントで**YouTubeにログイン済みでcookieが作成されている必要があります。<br>
 （任意のYouTubeアカウントでログイン済みで、cookieが作成されていれば、<br>
 ブラウザを立ち上げっぱなしにする必要はありません）<br>
 pytblocklibは、ログインしたユーザーの権限でブロックを行います。
