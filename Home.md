@@ -106,6 +106,11 @@ unblock()関数でのブロック解除ができない場合があります。<b
     <td>チャットの個別ID</td>
   </tr>
   <tr>
+    <td>type</td>
+    <td>str</td>
+    <td>チャットの種類('text_message', 'super_chat', 'new_member')<br>※スーパーステッカーのtypeも'super_chat'になります。</td>
+  </tr>
+  <tr>
     <td>message</td>
     <td>str</td>
     <td>チャットメッセージ。カスタム絵文字は ":(テキスト):"のように表示されます。</td>
@@ -121,6 +126,11 @@ unblock()関数でのブロック解除ができない場合があります。<b
     <td>チャット投稿日時 （例："2019-10-10 12:34:56"）</td>
   </tr>
   <tr>
+    <td>elapsed</td>
+    <td>str</td>
+    <td>経過時間 (例 "1:02:27") *リプレイモードのみ対応</td>
+  </tr>
+  <tr>
     <td>author_id</td>
     <td>object</td>
     <td>チャット投稿者のチャンネルID</td>
@@ -130,6 +140,52 @@ unblock()関数でのブロック解除ができない場合があります。<b
     <td>object</td>
     <td>チャット投稿者の名前</td>
   </tr>
+  <tr>
+    <td>author_channel</td>
+    <td>str</td>
+    <td>投稿者のユーザーチャンネルページのURL</td>
+  </tr>
+  <tr>
+    <td>author_image</td>
+    <td>str</td>
+    <td>投稿者のプロフィール画像URL</td>
+  </tr>
+  <tr>
+    <td>author_badge</td>
+    <td>str</td>
+    <td>メンバーのバッジ画像URL</td>
+  </tr>
+  <tr>
+    <td>is_verified</td>
+    <td>bool</td>
+    <td><a href ="https://support.google.com/youtube/answer/3046484?hl=ja">認証済みアカウント</a><div></td>
+  </tr>
+  <tr>
+    <td>is_owner</td>
+    <td>bool</td>
+    <td>動画の属するチャンネルの所有者（大抵の場合配信者）</td>
+  </tr>
+  <tr>
+    <td>is_member</td>
+    <td>bool</td>
+    <td>メンバーシップ加入者(※type=='super_chat'の場合、メンバーか否かにかかわらずis_memberは常にFalseになります)</td>
+  </tr>
+  <tr>
+    <td>is_moderator</td>
+    <td>bool</td>
+    <td>モデレータ</td>
+  </tr>
+  <tr>
+    <td>message_ex</td>
+    <td>str</td>
+    <td>メッセージおよびカスタム絵文字のリスト。カスタム絵文字は画像URLとして表示されます。</td>
+  </tr>
+  <tr>
+    <td>bg_color</td>
+    <td>int</td>
+    <td>メッセージの背景色（RGB）</td>
+  </tr>
+
 </table>
 
 ## コード例
