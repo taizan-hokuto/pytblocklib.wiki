@@ -132,12 +132,12 @@ unblock()関数でのブロック解除ができない場合があります。<b
   </tr>
   <tr>
     <td>author_id</td>
-    <td>object</td>
+    <td>str</td>
     <td>チャット投稿者のチャンネルID</td>
   </tr>
   <tr>
     <td>author_name</td>
-    <td>object</td>
+    <td>str</td>
     <td>チャット投稿者の名前</td>
   </tr>
   <tr>
