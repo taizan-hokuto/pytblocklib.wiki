@@ -13,6 +13,9 @@ pip install --upgrade pytblocklib
 
 ## 対応環境
 + python 3.7.4以上<br>
++ macOS : Chrome v80以降, Firefox 75.0以降
++ Windows 10 : Chrome v80以降, Firefox 75.0以降
+
 + Chrome または FirefoxでYouTubeにチャットを投稿できる状態であること。<br>
 環境によっては、チャットの取得はできてもブロックできない場合があります。<br>
 Chromeの場合はconfig.iniのbrowserを「1」に、Firefoxの場合は「2」に書き換えてください。
