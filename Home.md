@@ -91,7 +91,8 @@ unblock()関数でのブロック解除ができない場合があります。<b
 
 手動解除の方法は、[こちら](ブロックしたユーザーの手動解除)を参照してください。
 
-### get_session() : requests.Session
+### get_session()
+戻り値の型：requests.Session <br>
 Watcherが現在使用しているSessionオブジェクトを取得します。
 
 ### stop()
