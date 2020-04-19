@@ -11,11 +11,11 @@ pytblocklibはYouTubeのチャットにおけるブロック機能を提供す�
 pip install --upgrade pytblocklib
 ```
 
-## 対応環境
+## 対応環境（以下の環境で動作を確認しています）
 + python 3.7.4以上<br>
 + macOS : Chrome v80以降, Firefox 75.0以降
 + Windows 10 : Chrome v80以降, Firefox 75.0以降
-
++ Linux : Ubuntu 18.02.4 LTS : Chrome v81, Firefox 66.03
 + Chrome または FirefoxでYouTubeにチャットを投稿できる状態であること。<br>
 環境によっては、チャットの取得はできてもブロックできない場合があります。<br>
 Chromeの場合はconfig.iniのbrowserを「1」に、Firefoxの場合は「2」に書き換えてください。
