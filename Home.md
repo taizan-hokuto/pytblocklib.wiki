@@ -95,8 +95,18 @@ unblock()関数でのブロック解除ができない場合があります。<b
 戻り値の型：requests.Session <br>
 Watcherが現在使用しているSessionオブジェクトを取得します。
 
+
 ### stop()
 チャットの取得を停止します。
+
+### raise_for_status()
+チャット取得時に発生した例外を発生させます。
+以下の例外が状況に応じて発生します。
+
++ exceptions.ChatFinished
++ exceptions.ChatNotFound
++ exceptions.InvalidVideoID
++ exceptions.OtherError
 
 ## チャットデータの形式
 [get_chats](#get_chats())によって得られたチャットリストの各要素は、下記の属性を参照可能です。
@@ -186,6 +196,21 @@ Watcherが現在使用しているSessionオブジェクトを取得します。
     <td>List[str]</td>
     <td>メッセージおよびカスタム絵文字のリスト。カスタム絵文字は画像URLとして表示されます。</td>
   </tr>
+  <tr>
+    <td>amount_string</td>
+    <td>str</td>
+    <td>スパチャ金額</td>
+  </tr>
+  <tr>
+    <td>bg_color</td>
+    <td>int</td>
+    <td>スパチャの背景色（ARGB）</td>
+  </tr>
+  <tr>
+    <td>txt_color</td>
+    <td>int</td>
+    <td>スパチャのテキスト色（ARGB）</td>
+  </tr>
 </table>
 
 ## コード例
@@ -224,6 +249,18 @@ while w.loop():
     time.sleep(3)
 
 #ライブ終了。
+# チャット終了もしくは何らかのエラーでwhile ループを抜けた場合
+try:
+    w.raise_for_status()   #<-- whileループを抜けた後でこれを実行する。
+except exceptions.ChatFinished:  #ライブ終了等によりチャットデータが終わった場合
+    print("チャットが終了しました")
+except exceptions.ChatNotFound:  #チャットデータのない動画を指定した場合
+    print("チャットデータが見つかりません")
+except exceptions.InvalidVideoID:
+    print("動画IDが不存在、または動画が非公開／削除されています")
+except exceptions.OtherError:
+    print("エラー")
+
 #ブロックしたユーザーのブロックを解除する例。
 #ブロック解除可能なのは原則として「実行中に自動ブロックしたユーザー」だけです。
 #セッションが途切れた場合、ブロック解除できない場合があります。
